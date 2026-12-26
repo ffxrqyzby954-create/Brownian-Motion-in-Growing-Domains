@@ -1,0 +1,650 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+\IfFileExists{glyphtounicode-cmr.tex}{\input{glyphtounicode-cmr.tex}}{}
+\pdfgentounicode=1
+\fi
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,array,enumitem,longtable,calc}
+\usepackage{xspace}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=5pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dd}{\,\mathrm d}
+\raggedbottom
+\author{Zhouding Liu}
+\date{}
+
+\title[Reflection in growing domains]{Recurrence of reflected Brownian motion\\ in growing convex domains}
+\subjclass[2020]{Primary 60J65. Secondary 60J45, 60J60, 35K05}
+\keywords{Reflected Brownian motion, growing domains, recurrence, volume growth, heat equation, occupation time}
+\hypersetup{pdftitle={Recurrence of reflected Brownian motion in growing convex domains},pdfauthor={Zhouding Liu}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\osc}{\operatorname{osc}}
+\begin{document}
+\begin{abstract}
+Let $D_t$ be an increasing family of convex domains in $\R^d$ containing
+a fixed neighborhood of zero. Brownian motion with normal reflection is
+recurrent exactly when the reciprocal of the volume of
+$D_t\cap B(0,\sqrt t)$ has divergent integral at infinity. We prove
+matching bounds on expected occupation times. The domains may be
+unbounded and the growth may have jumps. For smooth nonconvex domains
+we prove a zero-one law and a sufficient volume condition for recurrence.
+These remove the shape and speed conditions in the recurrent direction
+of a theorem of Dembo, Huang and Sidoravicius. The proof combines an
+identity for the time integral of the heat flux with an entropy estimate
+for the flux before a new region becomes available.
+\end{abstract}
+\maketitle
+
+\section{Volume at the diffusive scale}
+
+Write $B_r=B(0,r)$ and $|A|$ for Lebesgue measure. Let $D_t$, $t\ge0$,
+be deterministic increasing open connected sets in $\R^d$ containing
+$\overline B_2$. The choice of radius is a normalization. We consider
+Brownian motion $X$ in $\overline D_t$ with normal reflection. Recurrence
+means visiting every ball compactly contained in $D_\infty=\bigcup_t D_t$
+at arbitrarily large times. In the transient case every compact subset
+of $D_\infty$ is eventually avoided. These assertions hold simultaneously
+for the indicated sets by a countable base.
+
+\begin{theorem}\label{main}
+Suppose the $D_t$ are convex and right continuous, in the sense of
+local uniform convergence of distance functions to their closures.
+They may be unbounded. Put
+\[
+ V(t)=|D_t\cap B_{\sqrt t}|,\qquad I(T)=1+\int_1^T\frac{\dd t}{V(t)} .
+\]
+From every starting point and time the process is almost surely recurrent
+if $I(\infty)=\infty$ and almost surely transient otherwise.
+For every nonnegative smooth probability density $f$ supported in $B_1$,
+\begin{equation}\label{est}
+ 1+\E_{0,0}\int_0^T f(X_t)\,\dd t\asymp_{d,f} I(T),\qquad T\ge1 .
+\end{equation}
+The same estimate holds for the indicator of any fixed ball compactly
+contained in $B_1$, with constants depending on the ball.
+\end{theorem}
+
+In particular enlarging one growing convex domain to another preserves
+transience. For boxes $\prod_i(-a_i(t),a_i(t))$ the test is the divergence
+of the integral of $\prod_i\min(a_i(t),\sqrt t)^{-1}$. A slab of fixed
+width in $\R^3$ with its other two widths growing linearly is recurrent.
+Replacing the fixed width by $(\log t)^b$ for large $t$, $b>0$, gives
+recurrence exactly for $b\le1$. The total volume alone misses this
+distinction. The axes may also change with time. Corollary~\ref{ratio} gives almost sure occupation ratios when the domains exhaust space.
+
+Here and below a reflected path from $(s,x)$ has the form
+\[
+ X_t=x+W_t-W_s+K_t,\qquad t\ge s,
+\]
+where $W$ is standard Brownian motion and $K$ is continuous of locally
+bounded variation, starting at zero. Its variation is carried by the
+boundary and its direction there is an inward unit normal. For convex
+sets this allows every unit vector $n$ satisfying
+$n\cdot(y-X_t)\ge0$ for all $y\in\overline D_t$. Section~\ref{limits}
+constructs the process, including at jumps of the domains.
+
+We also consider the following class of smooth growth. The domains
+are bounded on compact time intervals. There are finitely many jumps
+on each such interval, with the enlarged domain used at a jump.
+Between jumps the bounded $C^3$ domains vary continuously, including
+one-sided endpoint limits. More precisely, the closures, boundaries and
+graphs of the spatial inward unit normal vary continuously in Hausdorff
+distance. Interior compact sets persist locally on each continuous piece,
+and an exterior ball radius works uniformly on each compact piece up
+to its one-sided endpoints. No uniform geometric constants as
+$t\to\infty$ are required.
+
+\begin{theorem}\label{smooth}
+For smooth growth as above the same recurrence or transience alternative
+holds, with the same choice for all starts. The process is recurrent if
+\[
+ \int_1^\infty |D_t|^{-1}\,\dd t=\infty .
+\]
+If $d\ge3$ and $B_{r(t)}\subset D_t\subset B_{A r(t)}$ with
+$A<\infty$ and $r(t)\ge1$ nondecreasing, then recurrence holds exactly
+when $\int_1^\infty r(t)^{-d}\,\dd t=\infty$.
+In this case the right hand side of \eqref{est} may be replaced by
+$1+\int_1^T r(t)^{-d}\,\dd t$, with constants also depending on $A$.
+\end{theorem}
+
+Dembo, Huang and Sidoravicius \cite[Theorem 1.15]{DHS} proved transience
+under the inner ball inclusion when the integral converges, and
+recurrence for dilations of a fixed smooth shape with additional
+conditions on the growth, including a square-integrable speed away from
+jumps in the general case. The sufficient condition here only uses
+volume. For instance, it also allows thin protrusions far outside the
+inner ball. Theorem~\ref{main} uses convexity to treat arbitrary aspect
+ratios in both directions.
+
+The argument starts with domains frozen on successive time intervals.
+The relevant identity is a continuous version of the current estimate
+of Li and Park \cite{LP} and its bilinear form for growing graphs
+\cite{L}. A separate issue arises when a comparison flow used at time
+$t$ would have crossed the boundary at earlier times. We control the
+resulting error by the entropy dissipated before $t$.
+
+\section{A heat flux identity}\label{flux}
+
+For now let the domains be bounded, smooth and constant on successive
+intervals with finitely many changes on each finite horizon. At an
+enlargement the particle keeps its position. Fix $f$ as in
+Theorem~\ref{main}. For a starting density $g\in L^2(D_s)$, possibly
+signed, write $u_t$ for the evolved density, zero before $s$. Use zero
+extension for $u_t$ and separately for its \emph{interior} gradient.
+On each constant piece the reflecting semigroup is the Neumann heat
+semigroup with form $\frac12\int|\nabla u|^2$ on $H^1(D_t)$
+\cite{LS,BCS}. This also follows by applying It\^o's formula to the
+backward Neumann solution. Thus $\|u_t\|_2$ is nonincreasing after $s$,
+the squared gradient is integrable in space and time on finite intervals,
+and at an enlargement the new initial density is the zero extension.
+
+For $T\ge s$ put
+\[
+ J_T^u=\int_s^T \ind_{D_t}\nabla u_t\,\dd t,\qquad
+ Z_T^u=(u,\tfrac12J_T^u)\in
+ L^2([0,T]\times\R^d)\oplus L^2(\R^d,\R^d).
+\]
+The weak heat equation, summed over the pieces, gives
+\begin{equation}\label{weak}
+ \tfrac12\ip{J_t^u}{\nabla h}=\ip{g-u_t}{h}
+ \qquad(h\in H^1(D_t),\ t\ge s).
+\end{equation}
+Indeed $h$ restricts to an admissible test on every earlier domain.
+There is no boundary term at enlargement.
+
+\begin{lemma}\label{identity}
+For evolutions $u,v$ from $(s,g),(r,h)$, respectively,
+\[
+ 2\ip{Z_T^u}{Z_T^v}=\int_{s\vee r}^T
+          (\ip{g}{v_t}+\ip{h}{u_t})\,\dd t .
+\]
+In particular $\|Z_T^u\|^2=\int_s^T\ip{g}{u_t}\,\dd t$.
+\end{lemma}
+\begin{proof}
+In $\langle J_T^u,J_T^v\rangle$ pair the earlier times of $u$ with
+time $t$ of $v$. By \eqref{weak} this gives
+$2\langle g-u_t,v_t\rangle$ integrated from $s\vee r$ to $T$.
+Reverse the order for the other half of the time square and add
+the space-time inner product.
+\end{proof}
+
+Write $H(s,x;T)=\E_{s,x}\int_s^T f(X_t)\,\dd t$ and
+$R(s,T)=\int f(x)H(s,x;T)\,\dd x$. We omit $T$ in $H$ when it is fixed.
+For the evolution from $(s,f)$ the identity gives
+\begin{equation}\label{self}
+ R(s,T)=\int_s^T\|u_t\|_2^2\,\dd t+\tfrac14\|J_T^u\|_2^2.
+\end{equation}
+Applying the lemma to starts from $f$ at $s\le r\le T$ gives
+\begin{equation}\label{restart}
+ \|Z_T^{s,f}-Z_T^{r,f}\|^2=R(s,r),\qquad
+ |\sqrt{R(s,T)}-\sqrt{R(r,T)}|\le\sqrt{R(s,r)} .
+\end{equation}
+In particular $R(r,T)\le4R(s,T)$.
+
+\begin{lemma}\label{local}
+Let $C$ be a compact subset of $D_a$. Uniformly for $T\ge s\ge a$,
+\begin{equation}\label{point}
+ \sup_{x\in C}|H(s,x;T)-R(s,T)|\le C_1(1+\sqrt{R(s,T)}) .
+\end{equation}
+The constant uses only $f$ and fixed interior neighborhoods connecting
+$C$ and $\supp f$ inside $D_a$.
+\end{lemma}
+\begin{proof}
+Choose a bounded connected Lipschitz domain $O$ compactly contained
+in $D_a$ and containing both sets, by taking a smooth neighborhood of
+a finite union of balls and connecting paths inside $D_a$. If $g$ is
+supported in $O$ and has integral zero, there is a vector field $F$
+on $O$ with $\|F\|_2\le c_O\|g\|_2$ and
+$\langle g,h\rangle=\langle F,\nabla h\rangle$ for $h\in H^1(O)$.
+This is the Riesz representation theorem on mean-zero functions with
+the gradient norm, using Poincar\'e's inequality. Extend $F$ by zero.
+For the evolution from $(s,g)$,
+\[
+ \|Z_T^{s,g}\|^2=\ip{F}{J_T^{s,g}}\le 2\|F\|_2\|Z_T^{s,g}\| .
+\]
+The bilinear identity with $(s,f)$ thus gives
+$|\langle g,H(s,\cdot)\rangle|\le6\|F\|_2\sqrt{R(s,T)}$.
+Subtracting $(\int g) f$ from an arbitrary test $g$ supported in $O$
+yields
+\[
+ \|H(s,\cdot)-R(s,T)\|_{L^2(O)}\le c_{O,f}\sqrt{R(s,T)} .
+\]
+
+For $s\le t\le s+1\le T$, \eqref{restart} and
+$R(s,t)\le\|f\|_\infty$ give the same bound with $1+\sqrt{R(s,T)}$
+for $h(t,\cdot)=H(t,\cdot)-R(s,T)$. In the interior of $O$,
+$(\partial_t+\Delta/2)h=-f$, including across changes since the backward
+values agree there. For clarity, multiply by a smooth cutoff $\chi$
+supported in $O$ and equal to one near $C$. The right side becomes
+$-\chi f+\operatorname{div}(h\nabla\chi)-h\Delta\chi/2$.
+Use the free backward heat formula up to $s+1$, integrating the divergence
+by parts. At $x\in C$ the heat kernel and its gradient on the support of
+the cutoff derivatives are uniformly bounded for lags in $(0,1]$.
+The terminal term uses the time-one kernel in $L^2$. This proves
+\eqref{point}. For $T<s+1$ the trivial bound suffices.
+\end{proof}
+
+\subsection{The zero-one law}
+Only \eqref{restart} and \eqref{point} are needed here, so the reasoning
+also applies after passing to the limits in Section~\ref{limits}.
+If $R(0,\infty)<\infty$, every interior start has finite expected
+occupation against $f$. The same holds with any other nonnegative
+smooth probability density $g$ compactly supported in $D_\infty$,
+counting from a time $a$ with $\supp g\Subset D_a$. Indeed, the
+mean-zero estimate above gives
+\[
+ \sqrt{R_g(a,T)}\le\sqrt{R(a,T)}+2c_O\|g-f\|_2
+\]
+with $O$ containing both supports and $R_g$ defined using $g$ at
+both ends. Use \eqref{point} with $g$ for interior starts at or after
+$a$. Earlier starts may be restarted at a later deterministic time when
+the position is almost surely interior, as justified in Section~\ref{limits}.
+Taking $g$ bounded below on an interior ball implies finitely many
+visits at separated times to each smaller concentric closed ball.
+Indeed at successive hits spaced by one unit the conditional probability
+of spending the next unit inside the larger ball is bounded below
+by Brownian small-ball probability. This proves transience by a
+countable covering.
+
+If $R(0,\infty)=\infty$, \eqref{restart} gives $R(s,T)\to\infty$
+for each fixed $s$. For an interior start $(s,x)$ let
+$A_T=\int_s^T f(X_t)\,\dd t$. Then $\E_{s,x} A_T\sim R(s,T)$
+by \eqref{point}. By the Markov property,
+\[
+ \E_{s,x} A_T^2\le 2\E_{s,x} A_T
+   \sup_{s\le r\le T,\ y\in\supp f} H(r,y;T)
+ \le 2\E_{s,x} A_T\big(4R(s,T)+O(1+\sqrt{R(s,T)})\big).
+\]
+The constant is independent of the start. The second moment inequality
+gives $\Pp_{s,x}(A_\infty=\infty)\ge 1/40$ from every interior start.
+Condition at deterministic times tending to infinity at which the
+position is almost surely interior. Martingale convergence gives
+probability one from every start. The mean-zero estimate with $g,f$
+interchanged transfers divergence to any interior ball by choosing
+$g$ supported there. This proves recurrence.
+
+\section{Volume and occupation}\label{volume}
+
+Continue with the step domains, writing $u$ for the density from
+$(0,f)$, $R=R(0,T)$ and $J_t=J_t^u$. By \eqref{self},
+\begin{equation}\label{simple}
+ R\ge \int_0^T |D_t|^{-1}\,\dd t,\qquad
+ \sup_{t\le T}\|J_t\|_2\le2\sqrt R .
+\end{equation}
+We will compare $f$ with densities spread over the available region.
+If probability densities $p,q$ bounded by $M$ are supported in a
+convex body of diameter $b$, there is a field $F$ supported there with
+\begin{equation}\label{transfer}
+ \ip{p-q}{h}=\ip{F}{\nabla h},\qquad
+ \|F\|_1\le b,\qquad \|F\|_\infty\le 2^d bM .
+\end{equation}
+Indeed take independent points $Y,Z$ with these densities, and integrate
+the vector $Y-Z$ at the positions $(1-v)Y+v Z$ for $0\le v\le1$,
+then average. Each position has density bounded by $2^d M$ by
+conditioning on the point with smaller coefficient. The identity holds
+first for smooth tests and then for $H^1$ tests on any smooth domain
+containing the body up to its boundary, by approximation.
+
+\subsection{Inner balls}
+Suppose $d\ge3$ and $B_{r(t)}\subset D_t$ as in Theorem~\ref{smooth}.
+Let $p_j$ be uniform on $B_{2^j}$ for $j\ge1$, $p_0=f$.
+Use \eqref{transfer} for $p_{j-1}-p_j$ to obtain $F_j$ with
+$\|F_j\|_2\le C 2^{j(1-d/2)}$. Starting at the first time $r(t)\ge2^j$
+we may use $F_j$. With $k(t)=\lfloor\log_2 r(t)\rfloor$, testing against
+$u_t$ and integrating gives
+\[
+ R\le C\sqrt R\sum_{j\ge1}2^{j(1-d/2)}
+        +\sqrt R\left(\int_0^T\|p_{k(t)}\|_2^2\,\dd t\right)^{1/2}.
+\]
+Indeed each field pairs with $J_T$ minus its value at the first
+available time, and the last term uses \eqref{self}. This proves
+$R\le C_{d,f}(1+\int_1^T r(t)^{-d}\,\dd t)$ using only the inner
+inclusion. The opposite bound with an added one under the outer
+inclusion follows from \eqref{simple}.
+
+\subsection{Convex domains}
+Suppose now that the step domains are convex. We prove
+\begin{equation}\label{target}
+ 1+R\asymp_{d,f} I(T) .
+\end{equation}
+First $\E |X_t|^2\le1+dt$ by It\^o's formula since
+$X_t\cdot\dd K_t\le0$. For $t\ge1$ a ball of radius $C_d\sqrt t$
+therefore contains at least half the mass. Convexity about zero gives
+\begin{equation}\label{vol}
+ |D_t\cap B_{b\sqrt t}|\le b^d V(t)\qquad(b\ge1).
+\end{equation}
+Thus $\|u_t\|_2^2\ge c_d/V(t)$ by Cauchy--Schwarz, proving the lower
+bound. The same geometry bounds the differential entropy
+$S(t)=-\int u_t\log u_t$, with $0\log0=0$, by
+\begin{equation}\label{ent}
+ -\log\|u_t\|_2^2\le S(t)\le\log(C_d V(t))\qquad(t\ge1).
+\end{equation}
+The first inequality is Jensen's inequality. For the second use
+nonnegativity of relative entropy with respect to the density
+proportional to $\exp(-|x|^2/t)$ on $D_t$. The normalizing integral is
+bounded by $C_d V(t)$ by \eqref{vol} and summation over annuli.
+
+\begin{lemma}\label{fluxbound}
+Suppose $1\le\tau\le T$ and $V(t)\le L$ for $1\le t<\tau$,
+where $L\ge |B_1|$. With $a_j=2^{-j-1}\tau$ one has
+\begin{equation}\label{early}
+ \|J_\tau\|_1\le C_d\sqrt\tau
+ \left(1+\sqrt{L/\tau}\sum_{j\ge0}2^{-j/2}
+                         \sqrt{a_j}\|u_{a_j}\|_2\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a constant piece the Neumann heat equation gives
+$S'(t)=\frac12\int|\nabla u_t|^2/u_t$. One may first differentiate
+with $u_t+\eps$ in the entropy and then let $\eps$ decrease to zero
+in the integrated formula. Entropy is continuous across each enlargement
+by zero extension. It is nondecreasing, and $S(\tau)\le\log(C_d L)$
+by the left limit in \eqref{ent}. For $\tau=1$ use the moment bound
+at one and the Gaussian comparison. By Cauchy--Schwarz in space and
+time, for $a=a_j$,
+\[
+ \int_a^{2a}\|\nabla u_t\|_1\,\dd t
+ \le \sqrt{2a(S(2a)-S(a))}
+ \le \sqrt{2a\log(C_d L\|u_a\|_2^2)} .
+\]
+Here the entropy lower bound holds also for $a<1$. Use
+$\log z\le j\log2+2^{-j}z$ and sum the square roots to obtain
+\eqref{early}.
+\end{proof}
+
+For the upper bound in \eqref{target}, put $L_i=2^i|B_1|$ for
+$i\ge0$. For $i\ge1$ let $\tau_i$ be the first $t\in[1,T]$ with
+$V(t)\ge L_i$, omitting unreached levels. Right continuity ensures
+attainment. Choose a convex body of volume $L_i$ in
+$\overline D_{\tau_i}\cap\overline B_{\sqrt{\tau_i}}$ by contraction
+towards zero, and let $p_i$ be its uniform density. Put $p_0=f$.
+The bodies need not be nested. The convex hull of the supports of
+$p_{i-1},p_i$ is available from time $\tau_i$ on. By \eqref{transfer}
+there are fields $F_i$ for $p_{i-1}-p_i$ with
+\begin{equation}\label{sizes}
+ \|F_i\|_1\le C\sqrt{\tau_i},\qquad
+ \|F_i\|_\infty\le C\sqrt{\tau_i}/L_i .
+\end{equation}
+Let $k(t)$ be the highest available level, zero before the first.
+As in the inner ball argument,
+\begin{equation}\label{parts}
+ R=\int_0^T\ip{p_{k(t)}}{u_t}\,\dd t+
+ \left\langle\sum_i F_i,J_T\right\rangle-\sum_i\ip{F_i}{J_{\tau_i}} .
+\end{equation}
+The first term is at most $C\sqrt{R I(T)}$, since
+$\|p_{k(t)}\|_2^2\le C/V(t)$ for $t\ge1$.
+
+Set $B_i=\tau_i/L_i$. For $m\ge0$ group together the indices
+$\mathcal I_m=\{i:2^m\le\tau_i<2^{m+1}\}$ and write $b_m=\max_{i\in
+\mathcal I_m} B_i$, zero for an empty group. Then
+\begin{equation}\label{sum}
+ \sum_i B_i\le C\sum_m b_m\le C I(T),\qquad
+ \sum_{i\in\mathcal I_m}\sqrt{B_i}\le C\sqrt{b_m}.
+\end{equation}
+Within a group use doubling of $L_i$. For a nonempty group with $m\ge1$,
+$V(t)\le L_i$ on $[2^{m-1},2^m)$ for every $i$ in the group, so its
+integral of $1/V$ is at least $b_m/4$. The initial group costs a constant.
+From \eqref{sizes},
+\[
+ |\ip{F_i}{F_j}|\le C\sqrt{B_i B_j}\,2^{-|i-j|/2},
+\]
+by taking the $L^\infty$ norm on the higher index. Summation and
+\eqref{sum} bound the second term of \eqref{parts} by $C\sqrt{R I(T)}$.
+
+For the last term use Lemma~\ref{fluxbound} with $(\tau,L)=(\tau_i,L_i)$.
+For every integer $k$ with $2^k\le T$ put $A_k=2^{k/2}\|u_{2^k}\|_2$,
+zero otherwise. Then $\sum_k A_k^2\le2R$ by monotonicity of the
+norm and \eqref{self}, using the preceding dyadic interval. For
+$i\in\mathcal I_m$, \eqref{sizes} and \eqref{early} give
+\[
+ |\ip{F_i}{J_{\tau_i}}|
+ \le C B_i+C\sqrt{B_i}\sum_{j\ge0}2^{-j/2} A_{m-j-1}.
+\]
+The sequence of inner sums has squared $\ell^2$ norm at most $C R$
+by the triangle inequality for translates. Applying \eqref{sum}
+within each group and then Cauchy--Schwarz over $m$ bounds the
+total by $C I(T)+C\sqrt{R I(T)}$. Equation \eqref{parts} proves
+\eqref{target}. In particular no bound on the volume increase in a
+single step has been used.
+
+\section{Passage to moving boundaries}\label{limits}
+
+We give details to justify the use of the step estimates for rapid
+growth. Fix a finite time horizon. Freeze the domain at the left endpoint
+of each interval of a partition of mesh tending to zero. Include any
+specified finite set of restart times. In the smooth case include every
+jump and freeze the actual domains. On each constant piece use the
+classical normally reflected solution driven by the same Brownian motion
+\cite{LS}. At a change of domain the old position is admissible in the
+new one.
+
+\subsection{Convex sets}
+For the convex approximation first intersect each frozen closed set with
+$\overline B_m$, $m\to\infty$. Smooth each of these compact convex sets
+$A$ by taking
+\[
+ \{x:(\dist(\cdot,A)*\psi_\eps)(x)<2\eps\},
+\]
+where $\psi_\eps$ is a smooth probability density supported in $B_\eps$
+and $\eps\downarrow0$. These domains are nested in time, contain $A$
+and lie in its $3\eps$-neighborhood. They are smooth since a stationary
+point of the convex defining function is a global minimum. For any
+fixed starting point the truncation eventually includes it.
+
+Here are pathwise estimates for the approximations. Write $w$ for the
+driving path, $X=x+w-w_s+K$, and $V_{ab}$ for the variation of $K$
+on $[a,b]$. On an interval with $\omega=\osc_{[a,b]}w\le1$, the
+inclusion of $B_2$ implies
+\[
+ \dd |X_t-(w_t-w_a)|^2
+ =2(X_t-(w_t-w_a))\cdot\dd K_t\le-2\,\dd |K|_t ,
+\]
+where $\dd|K|$ denotes the variation measure. Hence
+$V_{ab}\le |X_a|^2/2$. A fixed finite subdivision with such oscillations
+bounds the positions and total variations uniformly. Since $X_a$ stays
+admissible thereafter, normal reflection also gives
+\[
+ |K_t-K_a|^2
+ =2\int_a^t (X_v-X_a-w_v+w_a)\cdot\dd K_v\le2\omega V_{ab}.
+\]
+This proves equicontinuity.
+
+Take a uniformly convergent subsequence. The limit belongs to the closed
+sets at all times by nesting and the approximation error. To identify
+the reflection, fix a rational $a$ after the start and a point
+$z\in D_a$. On compact time intervals strictly after $a$, $z$ belongs
+to every sufficiently fine approximation. Thus
+$(X_t-z)\cdot\dd K_t\le0$ there in the limit, by testing against
+continuous nonnegative functions and using weak convergence of the
+vector measures. Use a countable dense set of $z$ for each $a$. At all
+but countably many times the closure of the union of these earlier sets
+is $\overline D_t$. Indeed the distances to a countable dense set of
+points are monotone functions of time. The continuous regulator has
+atomless variation. The inequalities therefore give precisely the
+inward normal condition and exclude variation in the interior. Two
+solutions driven by the same path have nonincreasing squared separation,
+by applying both normal inequalities. This proves uniqueness and
+convergence of the full sequence.
+
+\subsection{Smooth pieces}
+On each continuous piece there is $C<\infty$ such that for an inward
+normal $n$ at $x$ and any admissible $y$ at that time,
+\begin{equation}\label{sphere}
+ n\cdot(x-y)\le C|x-y|^2 .
+\end{equation}
+This is the exterior ball inequality. Also, all normals encountered
+within a sufficiently small space-time neighborhood of a boundary point
+have scalar product at least $1/2$ with its normal, uniformly on the
+piece by compactness. The same assertion, with a smaller neighborhood,
+holds on sufficiently fine frozen approximations, using the times at
+which the domains were frozen.
+
+Consider a short interval $[a,b]$ within a piece, stopping at a small
+fixed displacement from $X_a$ if necessary. Up to that stop the normals
+lie in such a common cap, by using the first boundary contact, or a
+limit of contacts. Thus for $a\le t\le b$,
+$V_{at}\le2|K_t-K_a|$ on the stopped interval. Write
+$M=\sup_{[a,t]}|K_v-K_a|$ and $\omega=\osc_{[a,b]}w$.
+In the preceding squared-increment calculation, \eqref{sphere} with
+$y=X_a$ now gives
+\[
+ M^2\le 4\big(\omega+C(M+\omega)^2\big)M.
+\]
+Choose the stopping displacement small enough and then the time interval
+short enough to absorb the quadratic term after division by $M$ when
+$M>0$. This gives $M\le C'\omega$, so the stop is not reached.
+Equicontinuity and a uniform variation bound follow by subdivision.
+
+Uniform limits are admissible as before. On the interior of a continuous
+piece the variation measures have subsequential weak limits supported on
+boundary contacts. The normals at approximating contacts converge to
+the normal at any limiting contact by the assumed continuity. Consequently
+the limiting vector measure is that normal times the limiting positive
+measure. This follows by testing with continuous functions, extending
+the normal continuously from the compact lateral boundary. Endpoints
+carry no atoms by the local variation bound. Uniqueness follows from
+\eqref{sphere}, since squared separation of two solutions with the same
+driver is bounded by its initial value plus its integral against $2C$
+times the sum of their variation measures. Apply Gronwall's inequality
+and concatenate the finitely many pieces.
+
+\subsection{Restarts and interior times}
+The limits are adapted solutions. At deterministic times the Markov
+property follows by restarting with the future Brownian increments and
+using uniqueness. More explicitly, the approximating solutions are
+measurable functions of the starting point and the Brownian increments,
+and their limit, defined arbitrarily on failure of convergence, gives a
+measurable solution map for every fixed restart time. Independence of the
+future increments gives the same conclusion for a random restart position.
+
+For each starting law the position lies in $D_t$ almost surely at
+Lebesgue almost every deterministic time $t$. To see this, almost every
+time is a differentiability point of $K$ on almost every path, by finite
+variation and Fubini. At each fixed $t>s$ the backward Brownian increments
+$(W_{t-h}-W_t)/\sqrt h$ enter every open ball with rational data
+infinitely often as $h\downarrow0$, almost surely. Indeed along $h=2^{-j}$
+the event of infinitely many such entries has positive probability by
+the common normal law and is a Brownian germ event, hence has probability
+one. At a differentiability point the same assertion holds for $X$ by
+using smaller balls. At a boundary point of $D_t$ there is an exterior
+ball, also in the convex case by a supporting hyperplane. Increments
+in a small ball about the outward unit normal, multiplied by $\sqrt h$,
+would enter that exterior ball for small $h$. This contradicts
+$X_{t-h}\in\overline D_t$. This proves the interior assertion.
+
+\begin{proof}[Completion of Theorems~\ref{main} and \ref{smooth}]
+Expected finite-time occupations of continuous bounded tests converge by
+path convergence and bounded convergence, including for initial densities
+by integration. Hence \eqref{restart} (the scalar inequality),
+\eqref{point} and the comparison between $\sqrt{R_g}$ and $\sqrt R$
+pass to the limit. The fixed interior neighborhoods used in those
+estimates are available by including their initial time in the
+partitions. This proves the zero-one law of Section~\ref{flux}.
+For smooth growth the volumes and inner radii of the frozen approximation
+converge almost everywhere to the indicated ones, using the left
+endpoint values of $r$ for the inner inclusion. For convex growth
+the truncated volumes converge almost everywhere by local convergence
+of the closed convex sets at continuity times and nullity of their
+boundaries. All reciprocal volumes on $[1,T]$ are bounded by
+$|B_1|^{-1}$. Thus the estimates of Section~\ref{volume} pass to the
+limit. By \eqref{point}, $1+H(0,0;T)$ and $1+R(0,T)$ are comparable,
+with constants depending only on $d,f$ by taking the interior neighborhood
+inside $B_2$. Smooth majorants and minorants give the ball statement.
+\end{proof}
+
+\section{Relative occupation in an exhaustion}
+
+For growth exhausting the whole space there is also an almost sure
+statement. It does not require a deterministic normalization for the
+time spent in a fixed ball.
+
+\begin{corollary}\label{ratio}
+In the recurrent alternative of either theorem, suppose
+$D_\infty=\R^d$. For $A_T(h)=\int_s^T h(X_t)\,\dd t$, almost surely
+\[
+ \lim_{T\to\infty}\frac{A_T(h)}{A_T(g)}
+     =\frac{\int h(x)\,\dd x}{\int g(x)\,\dd x}
+ \quad\text{for all }h,g\in C_c(\R^d),\quad \int g\ne0 .
+\]
+\end{corollary}
+\begin{proof}
+Fix a nonnegative smooth radial probability density $f$ supported in
+$B_1$. For each integer $m\ge2$ choose a smooth radial probability
+density $p$ supported in $\overline B_{2m}$, nonincreasing in radius
+and positive in $B_{2m}$. Both occupation integrals tend to infinity
+by the proof of the zero-one law. There is a smooth compactly supported
+radial solution of $\Delta v/2=p-f$ with $|\nabla v|^2\le C_m p$.
+Indeed its radial derivative is
+$2r^{1-d}\int_0^r (p(u)-f(u))u^{d-1}\,\dd u$, with radial profiles
+understood. It vanishes beyond $2m$ by equal mass. For $m\le r\le2m$
+use the integral from $r$ to $2m$ instead and monotonicity of $p$.
+
+After a deterministic time the support is interior. It\^o's formula
+then expresses $A_T(p)-A_T(f)$ as a bounded term plus a continuous
+martingale of quadratic variation at most $C_m A_T(p)$.
+The martingale strong law gives $A_T(p)/A_T(f)\to1$ almost surely.
+Consequently the measures $\int_s^T\delta_{X_t}\,\dd t/A_T(f)$ are
+bounded on every compact set as $T\to\infty$. For any smooth test
+$\phi$ supported in $B_m$ the same martingale argument gives
+$A_T(\Delta\phi)/A_T(f)\to0$, since $|\nabla\phi|^2\le C_\phi p$.
+Take a countable dense family in the $C^2$ norm on each such ball.
+Every vague subsequential limit is therefore a nonnegative harmonic
+distribution on $\R^d$. By Weyl's lemma and Liouville's theorem it is
+a constant times Lebesgue measure. Testing against $f$ gives constant
+one. This proves vague convergence and the asserted ratios.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{BCS}
+K.~Burdzy, Z.-Q.~Chen and J.~Sylvester,
+\href{https://digital.lib.washington.edu/bitstreams/5ba4a756-3844-4a2d-896d-fd64290cd816/download}{The heat equation and reflected Brownian motion in time-dependent domains},
+\emph{Ann. Probab.} \textbf{32} (2004), 775--804.
+
+\bibitem{DHS}
+A.~Dembo, R.~Huang and V.~Sidoravicius,
+Walking within growing domains: recurrence versus transience,
+\emph{Electron. J. Probab.} \textbf{19} (2014), no.~106, 1--20.
+\href{https://arxiv.org/abs/1312.4610}{arXiv:1312.4610}.
+
+\bibitem{LP}
+R.~Li and J.~Park, Recurrence and transience of random walks
+in monotonically changing environments, 2026.
+\href{https://arxiv.org/abs/2609.28848v2}{arXiv:2609.28848v2}.
+
+\bibitem{L}
+Z.~Liu, Recurrence and occupation times on growing graphs, 2026.
+\href{https://github.com/ffxrqyzby954-create/Random-Walks-on-Growing-Graphs}{Research preprint}.
+
+\bibitem{LS}
+P.-L.~Lions and A.-S.~Sznitman,
+\href{https://doi.org/10.1002/cpa.3160370408}{Stochastic differential equations with reflecting boundary conditions},
+\emph{Comm. Pure Appl. Math.} \textbf{37} (1984), 511--537.
+\end{thebibliography}
+\end{document}
