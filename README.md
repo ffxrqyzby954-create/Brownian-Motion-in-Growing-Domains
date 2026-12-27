@@ -24,7 +24,7 @@ For a box in three dimensions with two widths growing linearly and a third of or
 - Section 2 adapts a current identity from [Li and Park](https://arxiv.org/abs/2609.28848v2) and [the companion graph paper](https://github.com/ffxrqyzby954-create/Random-Walks-on-Growing-Graphs). Section 3 controls the heat flux before each volume doubling by entropy dissipation.
 - Corollary 5.1 gives almost sure ratios of occupation integrals in a recurrent exhaustion of Euclidean space.
 
-This is an AI-assisted, unrefereed proof. Independent checks of the entropy estimate and passage to moving boundaries are welcome.
+This proof has not been peer reviewed. Independent checks of the entropy estimate and passage to moving boundaries are welcome.
 
 Build with `latexmk -pdf Growing_Domains.tex` using TeX Live.
 
